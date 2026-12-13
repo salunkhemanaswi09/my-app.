@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="manifest" href="manifest.json">
+    <title>AI Smart Guide</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5ff;
+            color: #222;
+        }
+
+        header {
+            background: #263b80;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            background: #172554;
+        }
+
+        nav button {
+            background: transparent;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 15px;
+        }
+
+        .content {
+            display: none;
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        #home {
+            display: block;
+            text-align: center;
+        }
+
+        h2 {
+            color: #263b80;
+        }
+
+        button {
+            background: #263b80;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        input {
+            width: 70%;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        #chatBox {
+            height: 250px;
+            overflow-y: auto;
+            background: #f1f5ff;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .user {
+            background: #dbeafe;
+            text-align: right;
+        }
+
+        .bot {
+            background: #dcfce7;
+        }
+
+        #options button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 AI Smart Guide</h1>
+    <p>Your Smart Learning Assistant</p>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('chatbot')">AI Chatbot</button>
+    <button onclick="showPage('quiz')">AI Quiz</button>
+</nav>
+
+
+<!-- HOME PAGE -->
+
+<div id="home" class="content">
+
+    <h2>Welcome to AI Smart Guide!</h2>
+
+    <p>
+        AI Smart Guide is a simple learning application.
+        It helps students learn about Artificial Intelligence.
+    </p>
+
+    <h3>Our Features</h3>
+
+    <p>🤖 AI Chatbot</p>
+    <p>📝 AI Smart Quiz</p>
+    <p>📚 Easy Learning</p>
+
+    <button onclick="showPage('chatbot')">
+        Start Chatbot
+    </button>
+
+    <button onclick="showPage('quiz')">
+        Start Quiz
+    </button>
+
+</div>
+
+
+<!-- CHATBOT PAGE -->
+
+<div id="chatbot" class="content">
+
+    <h2>🤖 AI Chatbot</h2>
+
+    <div id="chatBox">
+
+        <div class="message bot">
+            Hello! Welcome to AI Smart Guide.
+            Ask me about AI, ML, ChatGPT or Education.
+        </div>
+
+    </div>
+
+    <input
+        type="text"
+        id="chatQuestion"
+        placeholder="Type your question..."
+    >
+
+    <button onclick="sendMessage()">Send</button>
+
+</div>
+
+
+<!-- QUIZ PAGE -->
+
+<div id="quiz" class="content">
+
+    <h2>📝 AI Smart Quiz</h2>
+
+    <h3 id="quizQuestion">
+        Click Start Quiz to begin!
+    </h3>
+
+    <div id="options"></div>
+
+    <p id="result"></p>
+
+    <button onclick="startQuiz()">Start Quiz</button>
+
+    <button onclick="nextQuestion()">Next</button>
+
+    <button onclick="startQuiz()">Restart Quiz</button>
+
+</div>
+
+
+<footer>
+    <p>AI Smart Guide | Learning with AI</p>
+</footer>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(pageName) {
+
+    let pages = document.querySelectorAll(".content");
+
+    pages.forEach(function(page) {
+        page.style.display = "none";
+    });
+
+    document.getElementById(pageName).style.display = "block";
+}
+
+
+// CHATBOT
+
+function sendMessage() {
+
+    let input = document.getElementById("chatQuestion");
+
+    let question = input.value.trim().toLowerCase();
+
+    if (question === "") {
+        alert("Please enter your question!");
+        return;
+    }
+
+    let chatBox = document.getElementById("chatBox");
+
+    let userMessage = document.createElement("div");
+    userMessage.className = "message user";
+    userMessage.textContent = input.value;
+
+    chatBox.appendChild(userMessage);
+
+    let answer = getAnswer(question);
+
+    let botMessage = document.createElement("div");
+    botMessage.className = "message bot";
+    botMessage.textContent = answer;
+
+    chatBox.appendChild(botMessage);
+
+    input.value = "";
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+
+// CHATBOT ANSWERS
+
+function getAnswer(question) {
+
+    if (question.includes("hello") ||
+        question.includes("hi")) {
+
+        return "Hello! How can I help you?";
+    }
+
+    else if (question.includes("your name")) {
+
+        return "I am AI Smart Guide Chatbot.";
+    }
+
+    else if (question.includes("what is ai") ||
+             question.includes("ai meaning")) {
+
+        return "AI stands for Artificial Intelligence. It helps machines perform tasks that usually require human intelligence.";
+    }
+
+    else if (question.includes("machine learning") ||
+             question.includes("what is ml")) {
+
+        return "Machine Learning is a part of AI. It helps computers learn from data.";
+    }
+
+    else if (question.includes("chatgpt")) {
+
+        return "ChatGPT is an AI chatbot that can understand questions and generate answers.";
+    }
+
+    else if (question.includes("education")) {
+
+        return "AI helps students with learning, explanations and educational activities.";
+    }
+
+    else if (question.includes("healthcare")) {
+
+        return "AI helps healthcare professionals analyse information and support medical work.";
+    }
+
+    else if (question.includes("thank")) {
+
+        return "You are welcome! Keep learning.";
+    }
+
+    else if (question.includes("who created ai")) {
+
+        return "Artificial Intelligence was developed by many researchers over several decades.";
+    }
+
+    else {
+
+        return "Sorry, I don't know that answer yet. Try asking about AI, Machine Learning, ChatGPT or Education.";
+    }
+}
+
+
+// QUIZ QUESTIONS
+
+let questions = [
+
+    ["What is AI?",
+    ["Artificial Intelligence", "Internet", "Mobile", "Game"], 0],
+
+    ["AI is used in?",
+    ["Healthcare", "Education", "Banking", "All of these"], 3],
+
+    ["ML stands for?",
+    ["Machine Learning", "Mobile Link", "Main Logic", "None"], 0],
+
+    ["Who uses AI?",
+    ["Doctors", "Students", "Businesses", "All"], 3],
+
+    ["ChatGPT is an example of?",
+    ["AI", "Calculator", "Camera", "None"], 0],
+
+    ["Which is an AI assistant?",
+    ["Siri", "Paint", "Notepad", "Clock"], 0],
+
+    ["AI helps machines to?",
+    ["Learn", "Think intelligently", "Perform tasks", "All"], 3],
+
+    ["Which uses AI?",
+    ["Voice Assistant", "Paper", "Pen", "Book"], 0],
+
+    ["ML learns from?",
+    ["Data", "Water", "Air", "None"], 0],
+
+    ["AI is useful for?",
+    ["Future Technology", "Education", "Healthcare", "All"], 3]
+
+];
+
+
+let current = 0;
+let score = 0;
+let answered = false;
+let quizStarted = false;
+
+
+// START QUIZ
+
+function startQuiz() {
+
+    current = 0;
+    score = 0;
+    answered = false;
+    quizStarted = true;
+
+    loadQuestion();
+}
+
+
+// LOAD QUESTION
+
+function loadQuestion() {
+
+    let q = questions[current];
+
+    answered = false;
+
+    document.getElementById("quizQuestion").innerText =
+        (current + 1) + ". " + q[0];
+
+    document.getElementById("result").innerText = "";
+
+    let html = "";
+
+    q[1].forEach(function(option, i) {
+
+        html +=
+        `<button onclick="checkAnswer(${i})">${option}</button>`;
+
+    });
+
+    document.getElementById("options").innerHTML = html;
+}
+
+
+// CHECK ANSWER
+
+function checkAnswer(i) {
+
+    if (answered) {
+        return;
+    }
+
+    answered = true;
+
+    if (i === questions[current][2]) {
+
+        score++;
+
+        document.getElementById("result").innerText =
+            "Correct Answer! 🎉";
+
+    } else {
+
+        document.getElementById("result").innerText =
+            "Wrong Answer!";
+
+    }
+}
+
+
+// NEXT QUESTION
+
+function nextQuestion() {
+
+    if (!quizStarted) {
+
+        alert("Please start the quiz first!");
+
+        return;
+    }
+
+    if (!answered) {
+
+        alert("Please select an answer first!");
+
+        return;
+    }
+
+    current++;
+
+    if (current < questions.length) {
+
+        loadQuestion();
+
+    } else {
+
+        document.getElementById("quizQuestion").innerText =
+            "Quiz Completed! 🎉";
+
+        document.getElementById("options").innerHTML = "";
+
+        document.getElementById("result").innerText =
+            "Your Score: " + score + "/10";
+
+        quizStarted = false;
+    }
+}
+
+</script>
+
+</body>
+</html>
